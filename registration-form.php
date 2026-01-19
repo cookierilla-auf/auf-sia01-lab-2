@@ -1,6 +1,6 @@
 <?php
-include '../escoto-lab2/db.php';
-include '../escoto-lab2/register.php';
+include '../auf-sia01-lab-2/db.php';
+include '../auf-sia01-lab-2/register.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

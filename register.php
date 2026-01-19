@@ -1,5 +1,5 @@
 <?php
-include '../escoto-lab2/db.php';
+include '../auf-sia01-lab-2/db.php';
 
 $message = "";
 $toastClass = "";
@@ -10,6 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $passwd = $_POST['passwd'];
     $fullname = $_POST['fullname'];
+    $hashed_password = password_hash($passwd, PASSWORD_DEFAULT);
 
     try {
         // Check if email already exists
@@ -41,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $conn->prepare("INSERT INTO users (id, username, email, passwd, fullname) VALUES (?, ?, ?, ?, ?)");
             if (!$stmt) throw new Exception("Prepare failed (Insert User): " . $conn->error);
 
-            $stmt->bind_param("sssss", $id, $username, $email, $passwd, $fullname);
+            $stmt->bind_param("sssss", $id, $username, $email, $hashed_password, $fullname);
 
             if ($stmt->execute()) {
                 $message = "Account created successfully";

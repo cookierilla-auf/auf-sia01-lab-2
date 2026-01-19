@@ -1,5 +1,5 @@
 <?php
-include '../escoto-lab2/db.php';
+include '../auf-sia01-lab-2/db.php';
 
 $message = "";
 $toastClass = "";
@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->bind_result($db_password);
             $stmt->fetch();
 
-            if ($password === $db_password) {
+            if (password_verify($password, $db_password)) {
                 $message = "Login successful";
                 $toastClass = "bg-success";
                 

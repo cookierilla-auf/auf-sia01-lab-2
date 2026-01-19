@@ -47,7 +47,7 @@ if (!isset($_SESSION['username'])) {
     </nav>
 
     <div class="container">
-        <h2 class="p-4 mt-5">Welcome to <?php echo htmlspecialchars($_SESSION['username']); ?></h2>
+        <h2 class="p-4 mt-5">Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?></h2>
         
         <div class="table-responsive">
             <?php
